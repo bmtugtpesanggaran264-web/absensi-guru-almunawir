@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Absensi Guru - Al-Munawir</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Absensi Guru Al-Munawir</h1>
+    <div class="actions">
+      <button id="btnExportCsv" type="button">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="absensiForm" class="card">
+      <label>
+        Tanggal
+        <input type="date" id="tanggal" required />
+      </label>
+      <label>
+        Nama Guru
+        <input type="text" id="namaGuru" placeholder="Contoh: Ahmad Fauzi" required />
+      </label>
+      <label>
+        Status
+        <select id="status" required>
+          <option value="Hadir">Hadir</option>
+          <option value="Izin">Izin</option>
+          <option value="Sakit">Sakit</option>
+          <option value="Alfa">Alfa</option>
+        </select>
+      </label>
+      <label>
+        No. WA Kepala/Admin (opsional)
+        <input type="text" id="noWa" placeholder="6281234567890" />
+      </label>
+      <label>
+        Keterangan
+        <input type="text" id="keterangan" placeholder="Catatan singkat" />
+      </label>
+      <button type="submit">Simpan Absensi</button>
+    </form>
+
+    <section class="card">
+      <h2>Rekap Hari Ini</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama Guru</th>
+              <th>Status</th>
+              <th>Keterangan</th>
+              <th>WA</th>
+            </tr>
+          </thead>
+          <tbody id="rekapBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
